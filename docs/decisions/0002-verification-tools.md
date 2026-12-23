@@ -1,7 +1,7 @@
 # 0002: ferramentas de verificação
 
 - **Data:** 2026-12-23
-- **Situação:** proposta no pull request da estrutura inicial
+- **Situação:** aceita
 
 ## Contexto
 

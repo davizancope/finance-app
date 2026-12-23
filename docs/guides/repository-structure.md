@@ -1,6 +1,6 @@
 # Estrutura do repositório
 
-Este guia mostra onde fica cada coisa e o que acontece quando o app abre. Ele usa comparações com Salesforce B2C Commerce (SFCC) para apresentar os conceitos novos.
+Este guia mostra onde fica cada coisa e o que acontece quando o app abre.
 
 ## Mapa
 
@@ -15,26 +15,26 @@ finance-app/
 │       └── __tests__/      testes das telas
 ├── packages/core/          regras de negócio, sem tela
 │   └── src/
-├── supabase/               banco e funções (próxima etapa)
+├── supabase/               banco de dados
+│   ├── migrations/         mudanças do banco, em SQL
+│   └── tests/              testes de isolamento e validação
 ├── docs/                   guias e decisões
 ├── .github/workflows/      verificação automática
 ├── CLAUDE.md               regras do projeto para o Claude
 └── package.json            comandos e lista de partes
 ```
 
-## De SFCC para cá
+## Conceitos
 
-A comparação é aproximada e serve como ponto de partida.
-
-| Aqui | Em SFCC | Diferença principal |
-| --- | --- | --- |
-| Arquivo em `src/app` | `server.get` no controller | O nome do arquivo já é a rota |
-| `_layout.tsx` | `common/layout/page.isml` | Também controla a navegação |
-| Componente React | Template ISML com `<isinclude>` | É uma função que roda no aparelho, não no servidor |
-| `src/i18n` | `.properties` com `Resource.msg` | É um objeto, então o editor completa as chaves |
-| `packages/core` | `scripts/helpers` | É um pacote separado, usado por mais de um programa |
-| `workspaces` | Vários cartridges em um repositório | Não existe cartridge path nem sobreposição |
-| `supabase/migrations` | XML de metadata do Site Import | São comandos SQL, aplicados em ordem |
+| Conceito | O que é |
+| --- | --- |
+| Arquivo em `src/app` | Uma rota. O nome do arquivo já é o endereço |
+| `_layout.tsx` | A moldura comum às telas. Também controla a navegação |
+| Componente React | Função que devolve um pedaço da tela e roda no aparelho, não no servidor |
+| `src/i18n` | Objeto com os textos do app, então o editor completa as chaves |
+| `packages/core` | Pacote separado com as regras, usado por mais de um programa |
+| `workspaces` | Recurso do npm que mantém várias partes em um repositório só |
+| `supabase/migrations` | Comandos SQL que mudam o banco, aplicados em ordem |
 
 ## O que acontece quando o app abre
 
@@ -44,7 +44,7 @@ A comparação é aproximada e serve como ponto de partida.
 4. `index.tsx` desenha a rota `/` dentro da moldura.
 5. A tela chama `formatMoney`, do `packages/core`, e mostra `R$ 1.234,56`.
 
-Em SFCC o servidor devolve HTML pronto. Aqui o navegador baixa o JavaScript e desenha a tela. No celular, os mesmos componentes viram elementos nativos.
+O servidor não devolve a tela pronta: o navegador baixa o JavaScript e desenha a tela. No celular, os mesmos componentes viram elementos nativos.
 
 ## TypeScript em um exemplo
 
@@ -63,7 +63,7 @@ Um arquivo `.ts` tem só lógica. Um `.tsx` também tem tela.
 ```
 
 - **`<Text>`** é um componente. No React Native não há `<div>` nem `<p>`: usa-se `<View>` para caixas e `<Text>` para texto.
-- **As chaves** inserem um valor do JavaScript, como o `${...}` do ISML.
+- **As chaves** inserem um valor do JavaScript.
 - **`style`** recebe um objeto no lugar de uma classe CSS. Os nomes são parecidos com os do CSS, em camelCase.
 
 ## Arquivos principais
