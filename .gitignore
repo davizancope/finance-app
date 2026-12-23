@@ -1,0 +1,39 @@
+# Dependências e arquivos gerados
+node_modules/
+.expo/
+dist/
+coverage/
+expo-env.d.ts
+*.tsbuildinfo
+npm-debug.*
+.metro-health-check*
+
+# Projetos nativos, gerados pelo Expo
+/apps/mobile/ios/
+/apps/mobile/android/
+
+# Estado local do Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Segredos: só o modelo .env.example pode ser versionado
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+
+# Dados reais: o repositório é público
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.csv
+/dados/
+
+# Sistema operacional
+.DS_Store
