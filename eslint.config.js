@@ -6,7 +6,7 @@ module.exports = defineConfig([
   {
     settings: {
       'import/resolver': {
-        typescript: { project: ['apps/mobile/tsconfig.json', 'packages/core/tsconfig.json'] },
+        typescript: { project: ['apps/mobile/tsconfig.json', 'packages/core/tsconfig.json', 'supabase/tsconfig.json'] },
       },
     },
   },

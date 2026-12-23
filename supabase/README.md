@@ -1,11 +1,12 @@
 # Supabase
 
-Esta pasta vai guardar o backend do app. Ela está vazia de propósito: a configuração, as tabelas e o login entram na próxima etapa.
+Esta pasta guarda o banco do app. O [guia do banco de dados](../docs/guides/database.md) explica as tabelas, o isolamento entre pessoas e como alterar.
 
-| Item | O que vai guardar |
+| Item | O que guarda |
 | --- | --- |
-| `config` | Configuração do ambiente local, criada por `npx supabase init` |
 | `migrations/` | Mudanças do banco em SQL, aplicadas em ordem |
-| `functions/` | Edge Functions, o código que roda no servidor |
+| `tests/` | Testes das migrações, em um Postgres na memória |
+| `config.jsonc` | Configuração do Supabase local, gerada por `npx supabase init` |
+| `functions/` | Edge Functions, o código que roda no servidor (ainda não existe) |
 
-Serão dois projetos grátis, sandbox e produção, com o mesmo código. Testes rodam só na sandbox, e chaves nunca entram no repositório.
+Serão dois projetos grátis, sandbox e produção, com o mesmo código. Testes que usam um projeto na internet rodam só na sandbox, e chaves nunca entram no repositório.

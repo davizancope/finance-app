@@ -2,7 +2,7 @@
 
 App de controle financeiro pessoal para web, iOS e Android. Está em fase de piloto, e "Finance App" é um nome provisório.
 
-**Situação atual:** só a estrutura do projeto. Ainda não há login, banco de dados nem lançamentos.
+**Situação atual:** estrutura do projeto e tabelas do banco. Ainda não há login nem lançamentos no app.
 
 ## Como rodar
 
@@ -37,7 +37,7 @@ flowchart LR
   supabase -.-> core
 ```
 
-As linhas tracejadas ainda não existem e chegam nas próximas etapas.
+As linhas tracejadas ainda não existem e chegam nas próximas etapas. As tabelas já existem, mas o app ainda não se conecta a elas.
 
 | Pasta | Responsabilidade |
 | --- | --- |
@@ -49,6 +49,7 @@ As linhas tracejadas ainda não existem e chegam nas próximas etapas.
 ## Documentação
 
 - [Guia da estrutura do repositório](docs/guides/repository-structure.md): comece por aqui
+- [Guia do banco de dados](docs/guides/database.md)
 - [Índice da documentação](docs/README.md)
 - [Histórico de versões](CHANGELOG.md)
 

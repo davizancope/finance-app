@@ -5,6 +5,7 @@
 Explicam o que cada parte faz, como funciona por dentro e como alterar.
 
 - [Estrutura do repositório](guides/repository-structure.md)
+- [Banco de dados](guides/database.md)
 
 ## Decisões
 
@@ -12,6 +13,8 @@ Registram o que foi escolhido, por quê e o que foi descartado.
 
 - [0001: um repositório com três partes](decisions/0001-one-repository-three-parts.md)
 - [0002: ferramentas de verificação](decisions/0002-verification-tools.md)
+- [0003: isolamento entre pessoas dentro do banco](decisions/0003-isolation-in-the-database.md)
+- [0004: testes do banco em memória](decisions/0004-database-tests-in-memory.md)
 
 ## Idioma
 

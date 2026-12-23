@@ -15,7 +15,9 @@ finance-app/
 │       └── __tests__/      testes das telas
 ├── packages/core/          regras de negócio, sem tela
 │   └── src/
-├── supabase/               banco e funções (próxima etapa)
+├── supabase/               banco de dados
+│   ├── migrations/         mudanças do banco, em SQL
+│   └── tests/              testes de isolamento e validação
 ├── docs/                   guias e decisões
 ├── .github/workflows/      verificação automática
 ├── CLAUDE.md               regras do projeto para o Claude

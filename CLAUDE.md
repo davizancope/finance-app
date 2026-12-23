@@ -33,6 +33,13 @@ Escopo, regras de negócio e etapas estão no [documento do piloto](https://clau
 - Toda função tem JSDoc completo, com `@param` e `@returns`.
 - Teste de tela fica em `apps/mobile/src/__tests__`, porque todo arquivo de `src/app` vira rota.
 
+## Banco
+
+- Migração aplicada não é editada. Crie outra.
+- Tabela nova leva `user_id`, RLS, `grant` explícito e política por dono.
+- `foreign key` entre tabelas do app inclui o `user_id`, porque o RLS não vale para essa conferência.
+- Tabela nova entra em `supabase/tests/sample-data.ts` e `supabase/tests/isolation.test.ts`.
+
 ## Idioma e nomes
 
 - Em inglês: código, comentários, JSDoc, nomes de arquivos, pastas e rotas, tabelas e colunas, branches e commits.
