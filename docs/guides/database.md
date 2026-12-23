@@ -11,18 +11,15 @@ Este guia explica as tabelas do app, como uma pessoa fica isolada da outra e com
 | `supabase/tests/` | Testa as duas migrações em um Postgres temporário |
 | `supabase/config.jsonc` | Configuração do Supabase local, gerada pela ferramenta |
 
-## De SFCC para cá
+## Conceitos
 
-A comparação é aproximada e serve como ponto de partida.
-
-| Aqui | Em SFCC | Diferença principal |
-| --- | --- | --- |
-| Tabela | Custom Object | As tabelas se ligam entre si, e o banco confere as ligações |
-| Migração | XML de metadata do Site Import | É SQL, roda uma vez e em ordem |
-| `insert`, `update` | `CustomObjectMgr` dentro de `Transaction.wrap` | O app chama por uma API, sem controller no meio |
-| Data API | OCAPI ou SCAPI | Os endpoints nascem das tabelas |
-| `grant` | Permissões de recurso da OCAPI | Dizem quais operações existem para cada papel |
-| RLS | `if` no controller que confere o dono do dado | A regra fica no banco e vale para qualquer caminho |
+| Conceito | O que é |
+| --- | --- |
+| Tabela | Conjunto de linhas com as mesmas colunas. As tabelas se ligam entre si, e o banco confere as ligações |
+| Migração | Arquivo SQL com uma mudança do banco. Roda uma vez e em ordem |
+| Data API | Endpoints que o Supabase cria a partir das tabelas. É por ela que o app lê e grava |
+| `grant` | Permissão que diz quais operações existem para cada papel |
+| RLS | Regra dentro do banco que diz quais linhas cada pessoa acessa, por qualquer caminho |
 
 ## O que é uma migração
 
@@ -131,7 +128,7 @@ foreign key (user_id, category_id) references public.categories (user_id, id)
 
 ### O perfil nasce com a conta
 
-Quando uma conta é criada, a função `create_profile` cria o perfil. Isso é um `trigger`: código que o banco roda sozinho depois de um evento, parecido com um hook do SFCC. A IA do app começa desligada.
+Quando uma conta é criada, a função `create_profile` cria o perfil. Isso é um `trigger`: código que o banco roda sozinho depois de um evento. A IA do app começa desligada.
 
 ## Como testar
 
